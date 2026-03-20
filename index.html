@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firmenpräsentation TAP GmbH I Technische Ausbau Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#9ACD00;--green-dark:#7aaa00;--black:#0a0a0a;--dark:#111;--dark2:#1a1a1a;--gray:#aaa;--white:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Barlow',sans-serif;font-weight:300;overflow-x:hidden}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;padding:80px 60px}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(154,205,0,.08) 0%,transparent 50%),repeating-linear-gradient(-45deg,transparent,transparent 40px,rgba(154,205,0,.03) 40px,rgba(154,205,0,.03) 41px),var(--black);z-index:0}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(154,205,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(154,205,0,.06) 1px,transparent 1px);background-size:80px 80px;z-index:0;animation:gridPulse 4s ease-in-out infinite}
+@keyframes gridPulse{0%,100%{opacity:.5}50%{opacity:1}}
+.hero-accent{position:absolute;top:0;right:0;width:45%;height:100%;background:linear-gradient(180deg,var(--green),var(--green-dark));clip-path:polygon(30% 0,100% 0,100% 100%,0% 100%);opacity:.07;z-index:0}
+.hero-accent2{position:absolute;top:-100px;right:-100px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(154,205,0,.12) 0%,transparent 70%);z-index:0}
+.hero-content{position:relative;z-index:2;max-width:900px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:12px;margin-bottom:32px;animation:fadeUp .8s ease forwards;opacity:0;animation-delay:.2s}
+.hero-eyebrow-line{width:40px;height:2px;background:var(--green)}
+.hero-eyebrow-text{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--green)}
+.hero-logo-text{font-family:'Barlow Condensed',sans-serif;font-size:clamp(80px,14vw,160px);font-weight:900;line-height:.85;letter-spacing:-4px;text-transform:uppercase;animation:fadeUp .8s ease forwards;opacity:0;animation-delay:.4s}
+.hero-logo-text .tap{color:var(--green)}
+.hero-logo-text .gmbh{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.3);display:block;font-size:.55em;letter-spacing:2px}
+.hero-tagline{font-family:'Barlow Condensed',sans-serif;font-size:clamp(20px,3vw,32px);font-weight:400;letter-spacing:2px;color:rgba(255,255,255,.85);margin-top:24px;text-transform:uppercase;animation:fadeUp .8s ease forwards;opacity:0;animation-delay:.6s}
+.hero-tagline span{color:var(--white);font-weight:600}
+.hero-cta{display:flex;gap:20px;margin-top:48px;flex-wrap:wrap;animation:fadeUp .8s ease forwards;opacity:0;animation-delay:.8s}
+.btn-primary{padding:18px 40px;background:var(--green);color:var(--black);font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:3px;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all .3s;cursor:pointer}
+.btn-primary:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 8px 30px rgba(154,205,0,.3)}
+.btn-secondary{padding:18px 40px;background:transparent;color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:600;letter-spacing:3px;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,255,255,.45);display:inline-flex;align-items:center;gap:10px;transition:all .3s;cursor:pointer}
+.btn-secondary:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px)}
+.scroll-hint{position:absolute;bottom:40px;right:60px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;animation:fadeIn 1s ease forwards 1.5s;opacity:0}
+.scroll-hint span{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gray);writing-mode:vertical-rl}
+.scroll-line{width:1px;height:60px;background:linear-gradient(180deg,transparent,var(--green));animation:scrollLine 1.5s ease-in-out infinite}
+@keyframes scrollLine{0%{height:0;opacity:1}100%{height:60px;opacity:0}}
+.stats-bar{background:var(--green);overflow:hidden}
+.stats-inner{display:flex;justify-content:space-around;align-items:stretch}
+.stat-item{flex:1;padding:36px 24px;text-align:center;border-right:1px solid rgba(0,0,0,.15);transition:background .3s}
+.stat-item:last-child{border-right:none}
+.stat-item:hover{background:rgba(0,0,0,.08)}
+.stat-number{font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:900;color:var(--black);line-height:1}
+.stat-label{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(0,0,0,.65);margin-top:4px}
+section{padding:120px 60px}
+.section-tag{display:inline-flex;align-items:center;gap:12px;margin-bottom:20px}
+.section-tag-line{width:30px;height:2px;background:var(--green)}
+.section-tag-text{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--green);font-weight:600}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(42px,6vw,72px);font-weight:800;line-height:.95;text-transform:uppercase;letter-spacing:-1px}
+.section-title .outline{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.28)}
+.leistungen{background:var(--dark)}
+.leistungen-intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:80px}
+.leistungen-text{font-size:17px;line-height:1.75;color:rgba(255,255,255,.88);margin-top:32px}
+.leistungen-highlight{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:600;color:var(--white);border-left:3px solid var(--green);padding-left:24px;line-height:1.4}
+.leistungen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.leistung-card{background:var(--dark2);padding:48px 40px;position:relative;overflow:hidden;transition:all .4s;cursor:default}
+.leistung-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--green);transform:scaleX(0);transition:transform .4s;transform-origin:left}
+.leistung-card:hover{background:#1f1f1f;transform:translateY(-4px)}
+.leistung-card:hover::before{transform:scaleX(1)}
+.leistung-icon{width:56px;height:56px;margin-bottom:28px;color:var(--green)}
+.leistung-number{position:absolute;top:24px;right:24px;font-family:'Barlow Condensed',sans-serif;font-size:72px;font-weight:900;color:rgba(154,205,0,.07);line-height:1}
+.leistung-title{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.leistung-desc{font-size:14px;line-height:1.75;color:rgba(255,255,255,.85)}
+.leistung-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.leistung-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--green);border:1px solid rgba(154,205,0,.35);padding:4px 10px}
+.referenzen{background:var(--black)}
+.ref-intro{display:grid;grid-template-columns:1fr 380px;gap:80px;align-items:end;margin-bottom:80px}
+.ref-subtext{font-size:16px;line-height:1.75;color:rgba(255,255,255,.82);margin-top:24px}
+.ref-total{text-align:right}
+.ref-total-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gray)}
+.ref-total-value{font-family:'Barlow Condensed',sans-serif;font-size:56px;font-weight:900;color:var(--green);line-height:1.1}
+.ref-total-sub{font-size:13px;color:rgba(255,255,255,.62)}
+.ref-list{display:flex;flex-direction:column;gap:3px}
+.ref-item{display:grid;grid-template-columns:60px 1fr auto auto;align-items:center;gap:32px;padding:36px 40px;background:var(--dark2);transition:all .3s;position:relative;overflow:hidden}
+.ref-item::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green);transform:scaleY(0);transition:transform .3s}
+.ref-item:hover{background:#1e1e1e;padding-left:48px}
+.ref-item:hover::after{transform:scaleY(1)}
+.ref-num{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:rgba(154,205,0,.18);line-height:1}
+.ref-name{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.ref-name a{color:inherit;text-decoration:none}
+.ref-name a:hover{color:var(--green)}
+.ref-detail{font-size:13px;color:rgba(255,255,255,.78);margin-top:5px;font-weight:400}
+.ref-type{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.ref-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--green);border:1px solid rgba(154,205,0,.35);padding:3px 10px;white-space:nowrap}
+.ref-volume{text-align:right}
+.ref-vol-num{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;color:var(--white);line-height:1}
+.ref-vol-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gray)}
+.why-us{background:var(--green);color:var(--black);position:relative;overflow:hidden}
+.why-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.08) 1px,transparent 1px);background-size:60px 60px}
+.why-content{position:relative;z-index:2}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:60px;margin-top:72px}
+.why-item{display:flex;gap:24px;align-items:flex-start}
+.why-icon{width:48px;height:48px;flex-shrink:0;color:var(--black);opacity:.8}
+.why-item-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.why-item-desc{font-size:14px;line-height:1.75;color:rgba(0,0,0,.72)}
+.why-title{color:var(--black)}
+.why-title .outline{color:transparent;-webkit-text-stroke:2px rgba(0,0,0,.25)}
+.expertise{background:var(--dark)}
+.expertise-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:72px}
+.exp-card{background:var(--dark2);padding:56px 48px}
+.exp-card.featured{background:var(--green);color:var(--black)}
+.exp-card-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-bottom:16px}
+.exp-card:not(.featured) .exp-card-label{color:var(--green)}
+.exp-card.featured .exp-card-label{color:rgba(0,0,0,.6)}
+.exp-card-title{font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:800;text-transform:uppercase;letter-spacing:1px;line-height:1.1;margin-bottom:20px}
+.exp-card-desc{font-size:15px;line-height:1.75;margin-bottom:28px}
+.exp-card:not(.featured) .exp-card-desc{color:rgba(255,255,255,.85)}
+.exp-card.featured .exp-card-desc{color:rgba(0,0,0,.7)}
+.exp-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.exp-list li{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500}
+.exp-card:not(.featured) .exp-list li{color:rgba(255,255,255,.90)}
+.exp-list li::before{content:'';width:8px;height:2px;background:var(--green);flex-shrink:0;display:inline-block}
+.exp-card.featured .exp-list li::before{background:var(--black)}
+.netzwerk{background:var(--black)}
+.netz-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:72px}
+.netz-visual{position:relative;height:400px;display:flex;align-items:center;justify-content:center}
+.netz-circle-outer{width:340px;height:340px;border-radius:50%;border:1px solid rgba(154,205,0,.2);position:absolute;animation:rotate 20s linear infinite}
+.netz-circle-mid{width:240px;height:240px;border-radius:50%;border:1px dashed rgba(154,205,0,.3);position:absolute;animation:rotate 12s linear infinite reverse}
+.netz-center{width:130px;height:130px;border-radius:50%;background:var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:2}
+.netz-center-num{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;color:var(--black);line-height:1}
+.netz-center-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(0,0,0,.7)}
+.netz-dot{width:10px;height:10px;background:var(--green);border-radius:50%;position:absolute}
+@keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.netz-content h3{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:700;text-transform:uppercase;margin-bottom:24px}
+.netz-content p{font-size:16px;line-height:1.8;color:rgba(255,255,255,.85);margin-bottom:32px}
+.netz-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.netz-list li{display:flex;align-items:center;gap:16px;font-size:15px;font-weight:500;color:rgba(255,255,255,.90)}
+.netz-list li::before{content:'';width:24px;height:2px;background:var(--green);flex-shrink:0}
+.contact{background:var(--dark);padding:120px 60px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+.contact-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(48px,7vw,80px);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-2px;margin-bottom:32px}
+.contact-title .highlight{color:var(--green)}
+.contact-sub{font-size:16px;line-height:1.75;color:rgba(255,255,255,.85);margin-bottom:48px}
+.contact-info{display:flex;flex-direction:column;gap:24px}
+.contact-item{display:flex;gap:20px;align-items:flex-start;padding:24px;background:var(--dark2);border-left:3px solid var(--green);transition:transform .3s}
+.contact-item:hover{transform:translateX(8px)}
+.contact-item-icon{color:var(--green);flex-shrink:0}
+.contact-item-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:4px}
+.contact-item-value{font-size:16px;font-weight:500;color:var(--white)}
+.contact-item-value a{color:inherit;text-decoration:none}
+.contact-item-value a:hover{color:var(--green)}
+.contact-right{padding-top:20px}
+.contact-locations{display:flex;flex-direction:column;gap:20px;margin-bottom:48px}
+.location-card{padding:32px;background:var(--black);border:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden}
+.location-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--green)}
+.location-type{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:8px}
+.location-name{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;margin-bottom:4px}
+.location-address{font-size:14px;color:rgba(255,255,255,.78)}
+footer{background:var(--black);border-top:1px solid rgba(255,255,255,.08);padding:40px 60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer-logo{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;letter-spacing:-1px}
+.footer-logo span{color:var(--green)}
+.footer-tagline{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-top:4px}
+.footer-right{text-align:right}
+.footer-reg{font-size:12px;color:rgba(255,255,255,.58)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{to{opacity:1}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+  section{padding:80px 30px}.hero{padding:60px 30px 80px}
+  .leistungen-intro,.leistungen-grid,.ref-intro,.why-grid,.expertise-grid,.netz-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .ref-item{grid-template-columns:40px 1fr}.ref-type,.ref-volume{display:none}
+  .stats-inner{flex-direction:column}footer{flex-direction:column;text-align:center}.footer-right{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<div class="hero-bg"></div><div class="hero-grid"></div><div class="hero-accent"></div><div class="hero-accent2"></div>
+<div class="hero-content">
+  <div class="hero-eyebrow"><div class="hero-eyebrow-line"></div><span class="hero-eyebrow-text">Technische Ausbau Partner &middot; M&uuml;nchen &middot; Gegr. 2018</span></div>
+  <div class="hero-logo-text"><span class="tap">TAP</span><span class="gmbh">GmbH</span></div>
+  <p class="hero-tagline"><span>Innenausbau.</span> Pr&auml;zision. Partnerschaft.</p>
+  <div class="hero-cta">
+    <a href="#leistungen" class="btn-primary">Unsere Leistungen <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <a href="#kontakt" class="btn-secondary">Projekt anfragen <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+</div>
+<div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<div class="stats-bar">
+<div class="stats-inner">
+  <div class="stat-item"><div class="stat-number">7+</div><div class="stat-label">Jahre Erfahrung</div></div>
+  <div class="stat-item"><div class="stat-number">100+</div><div class="stat-label">Projekte realisiert</div></div>
+  <div class="stat-item"><div class="stat-number">50+</div><div class="stat-label">Nachunternehmer</div></div>
+  <div class="stat-item"><div class="stat-number">2 Mio.+</div><div class="stat-label">Gr&ouml;&szlig;tes Einzelprojekt</div></div>
+  <div class="stat-item"><div class="stat-number">GAEB</div><div class="stat-label">LV-Format bevorzugt</div></div>
+</div>
+</div>
+
+<section class="leistungen" id="leistungen">
+<div class="leistungen-intro reveal">
+  <div>
+    <div class="section-tag"><div class="section-tag-line"></div><span class="section-tag-text">Was wir tun</span></div>
+    <h2 class="section-title">Unser<br><span class="outline">Handwerk</span></h2>
+    <p class="leistungen-text">Zimmerei und Trockenbau auf Gro&szlig;projektniveau &ndash; mit eigenem Fachpersonal, bew&auml;hrten Nachunternehmern und dem Anspruch, dass jedes Detail stimmt. Von der ersten Abstimmung bis zur Abnahme.</p>
+  </div>
+  <div class="leistungen-highlight">&bdquo;Wir bringen technisches Know-how fr&uuml;h in die Planung ein &ndash; damit Probleme erst gar nicht entstehen.&ldquo;</div>
+</div>
+<div class="leistungen-grid reveal">
+  <div class="leistung-card">
+    <div class="leistung-number">01</div>
+    <svg class="leistung-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="1"/><path d="M8 21h8M12 17v4M2 10h20"/></svg>
+    <div class="leistung-title">Trockenbau</div>
+    <p class="leistung-desc">Systemw&auml;nde, Unterdecken, Vorsatzschalen und Doppelb&ouml;den &ndash; f&uuml;r jeden Anspruch, jede Anforderung. Auch komplexe Formteile und architektonisch anspruchsvolle Geometrien.</p>
+    <div class="leistung-tags"><span class="leistung-tag">GK-W&auml;nde</span><span class="leistung-tag">Decken</span><span class="leistung-tag">Formteile</span><span class="leistung-tag">Schallschutz</span><span class="leistung-tag">F90</span></div>
+  </div>
+  <div class="leistung-card">
+    <div class="leistung-number">02</div>
+    <svg class="leistung-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <div class="leistung-title">Brandschutz &amp; Brandschottungen</div>
+    <p class="leistung-desc">Brandschutz ist Vertrauenssache. Wir setzen F30- bis F90-Konstruktionen normgerecht um und schotten Leitungsdurchf&uuml;hrungen fachgerecht ab &ndash; dokumentiert und pr&uuml;ff&auml;hig.</p>
+    <div class="leistung-tags"><span class="leistung-tag">F30&ndash;F90</span><span class="leistung-tag">Schottungen</span><span class="leistung-tag">Decken oben/unten</span><span class="leistung-tag">Dokumentation</span></div>
+  </div>
+  <div class="leistung-card">
+    <div class="leistung-number">03</div>
+    <svg class="leistung-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <div class="leistung-title">Zimmerei &amp; Holzbau</div>
+    <p class="leistung-desc">Zimmererhandwerk in seiner ganzen Breite: Dachst&uuml;hle, Holzst&auml;nderbau, D&auml;mmarbeiten. Meisterbetrieb mit Handwerkskarte seit 2012 &ndash; M&uuml;nchen und Oberbayern.</p>
+    <div class="leistung-tags"><span class="leistung-tag">Holzst&auml;nderbau</span><span class="leistung-tag">Dachstuhl</span><span class="leistung-tag">D&auml;mmung</span><span class="leistung-tag">Meisterbetrieb</span></div>
+  </div>
+  <div class="leistung-card">
+    <div class="leistung-number">04</div>
+    <svg class="leistung-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M9 3h6v18H9z"/><circle cx="14" cy="12" r="1"/></svg>
+    <div class="leistung-title">T&uuml;ren &amp; Zargen</div>
+    <p class="leistung-desc">Komplettlieferung und Montage von Innentu&uuml;ren, Brandschutztu&uuml;ren, barrierefreien T&uuml;ren und Sonderformaten &ndash; vom Einzelprojekt bis zur Gro&szlig;serie.</p>
+    <div class="leistung-tags"><span class="leistung-tag">T30/T90</span><span class="leistung-tag">Barrierefreiheit</span><span class="leistung-tag">Lieferung + Montage</span><span class="leistung-tag">Sonderma&szlig;e</span></div>
+  </div>
+  <div class="leistung-card">
+    <div class="leistung-number">05</div>
+    <svg class="leistung-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 17L12 22L22 17M2 12L12 17L22 12M12 2L2 7L12 12L22 7L12 2z"/></svg>
+    <div class="leistung-title">Innenausbau &amp; Sonderleistungen</div>
+    <p class="leistung-desc">Tiefgaragend&auml;mmung, HoBo-Anlagen, Rammschutz, Sichtbetonerg&auml;nzung &ndash; wir denken Innenausbau ganzheitlich und liefern aus einer Hand.</p>
+    <div class="leistung-tags"><span class="leistung-tag">HoBo</span><span class="leistung-tag">Rammschutz</span><span class="leistung-tag">TG-D&auml;mmung</span><span class="leistung-tag">Komplett</span></div>
+  </div>
+  <div class="leistung-card" style="background:linear-gradient(135deg,#1a1a1a,#161f00);border:1px solid rgba(154,205,0,.22)">
+    <div class="leistung-number">06</div>
+    <svg class="leistung-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3M2 12h2M20 12h2M12 2v2M12 20v2"/></svg>
+    <div class="leistung-title">Fr&uuml;he Planungseinbindung</div>
+    <p class="leistung-desc">Wir steigen gerne bereits in der Planungsphase ein. Brandschutzdetails im Trockenbau, Schottungskonzepte, T&uuml;rkoordination &ndash; unser Know-how spart Zeit und Geld.</p>
+    <div class="leistung-tags"><span class="leistung-tag">LPH 3&ndash;5</span><span class="leistung-tag">Detail-Consulting</span><span class="leistung-tag">Kalkulation fr&uuml;h</span></div>
+  </div>
+</div>
+</section>
+
+<section class="referenzen" id="referenzen">
+<div class="ref-intro reveal">
+  <div>
+    <div class="section-tag"><div class="section-tag-line"></div><span class="section-tag-text">Ausgew&auml;hlte Referenzen</span></div>
+    <h2 class="section-title">Projekte,<br><span class="outline">die sprechen</span></h2>
+    <p class="ref-subtext">Gro&szlig;projekte in und um M&uuml;nchen &ndash; realisiert mit Pr&auml;zision, Zuverl&auml;ssigkeit und dem richtigen Mix aus eigenem Personal und bew&auml;hrten Partnern.</p>
+  </div>
+  <div class="ref-total">
+    <div class="ref-total-label">Referenzvolumen</div>
+    <div class="ref-total-value">&gt; 5 Mio. &euro;</div>
+    <div class="ref-total-sub">netto &middot; ausgew&auml;hlte Projekte</div>
+  </div>
+</div>
+<div class="ref-list reveal">
+  <div class="ref-item">
+    <div class="ref-num">01</div>
+    <div>
+      <div class="ref-name"><a href="https://www.muenchenstift.de/de/presse/richtfest-franz-nissl-strasse.html" target="_blank">M&uuml;nchenstift &middot; Franz-Ni&szlig;l-Str. 5 &#8599;</a></div>
+      <div class="ref-detail">M&uuml;nchen &middot; Trockenbau, HoBo-Anlage, Rammschutz &middot; AG: M&uuml;nchenstift</div>
+    </div>
+    <div class="ref-type"><span class="ref-tag">Trockenbau</span><span class="ref-tag">HoBo</span><span class="ref-tag">Rammschutz</span></div>
+    <div class="ref-volume"><div class="ref-vol-num">&gt; 2,0 Mio.</div><div class="ref-vol-label">&euro; netto</div></div>
+  </div>
+  <div class="ref-item">
+    <div class="ref-num">02</div>
+    <div>
+      <div class="ref-name"><a href="https://officehome.de/referenzen/pandion-officehome-soul" target="_blank">Pandion Soul &#8599;</a></div>
+      <div class="ref-detail">M&uuml;nchen &middot; Trockenbaudecken Empfang &amp; Eingangsbereich mit Formteilen &middot; F90-Decken oben und unten in allen Fluren</div>
+    </div>
+    <div class="ref-type"><span class="ref-tag">Trockenbau</span><span class="ref-tag">Formteile</span><span class="ref-tag">F90</span></div>
+    <div class="ref-volume"><div class="ref-vol-num">ca. 1,3 Mio.</div><div class="ref-vol-label">&euro; netto</div></div>
+  </div>
+  <div class="ref-item">
+    <div class="ref-num">03</div>
+    <div>
+      <div class="ref-name"><a href="https://stadibau.bayern/projekt/harthauser-strasse/" target="_blank">Stadibau &middot; Harthauserstra&szlig;e &#8599;</a></div>
+      <div class="ref-detail">M&uuml;nchen &middot; Tiefgaragend&auml;mmung, Trockenbau Gewerbe-/Wohnbau</div>
+    </div>
+    <div class="ref-type"><span class="ref-tag">TG-D&auml;mmung</span><span class="ref-tag">Trockenbau</span></div>
+    <div class="ref-volume"><div class="ref-vol-num">ca. 800 T.</div><div class="ref-vol-label">&euro; netto</div></div>
+  </div>
+  <div class="ref-item">
+    <div class="ref-num">04</div>
+    <div>
+      <div class="ref-name"><a href="https://www.leon11.de/" target="_blank">Pamera &middot; Leonrodstra&szlig;e 11 &#8599;</a></div>
+      <div class="ref-detail">M&uuml;nchen &middot; T&uuml;ren und Trockenbau im Wohnungsbau</div>
+    </div>
+    <div class="ref-type"><span class="ref-tag">T&uuml;ren</span><span class="ref-tag">Trockenbau</span><span class="ref-tag">Wohnbau</span></div>
+    <div class="ref-volume"><div class="ref-vol-num">auf Anfrage</div><div class="ref-vol-label"></div></div>
+  </div>
+  <div class="ref-item">
+    <div class="ref-num">05</div>
+    <div>
+      <div class="ref-name"><a href="https://leitwerk-ag.de/projekte/ungernederstrasse-ingolstadt/" target="_blank">Ungernederstra&szlig;e &middot; Ingolstadt &#8599;</a></div>
+      <div class="ref-detail">Ingolstadt &middot; T&uuml;ren gesamt (Wohnungseingang, Zimmer, Brandschutz) &middot; AG: S&uuml;dhausbau &middot; Objekt&uuml;berwachung: Leitwerk AG</div>
+    </div>
+    <div class="ref-type"><span class="ref-tag">T&uuml;ren</span><span class="ref-tag">T30/T90</span></div>
+    <div class="ref-volume"><div class="ref-vol-num">auf Anfrage</div><div class="ref-vol-label"></div></div>
+  </div>
+  <div class="ref-item">
+    <div class="ref-num">06</div>
+    <div>
+      <div class="ref-name">Flughafen Oberpfaffenhofen</div>
+      <div class="ref-detail">We&szlig;ling &middot; Innenausbau und Zimmererarbeiten</div>
+    </div>
+    <div class="ref-type"><span class="ref-tag">Innenausbau</span><span class="ref-tag">Zimmerei</span></div>
+    <div class="ref-volume"><div class="ref-vol-num">auf Anfrage</div><div class="ref-vol-label"></div></div>
+  </div>
+  <div class="ref-item">
+    <div class="ref-num">07</div>
+    <div>
+      <div class="ref-name">Rathaus Berg am Starnberger See</div>
+      <div class="ref-detail">Berg &middot; Neubau &ouml;ffentliches Geb&auml;ude &middot; Innenausbau gesamt</div>
+    </div>
+    <div class="ref-type"><span class="ref-tag">&Ouml;ffentlich</span><span class="ref-tag">Innenausbau</span></div>
+    <div class="ref-volume"><div class="ref-vol-num">auf Anfrage</div><div class="ref-vol-label"></div></div>
+  </div>
+</div>
+</section>
+
+<section class="why-us" id="warum-tap">
+<div class="why-bg"></div>
+<div class="why-content">
+  <div class="section-tag reveal"><div class="section-tag-line" style="background:rgba(0,0,0,.4)"></div><span class="section-tag-text" style="color:rgba(0,0,0,.6)">Warum TAP GmbH</span></div>
+  <h2 class="section-title why-title reveal">Das macht<br><span class="outline">den Unterschied</span></h2>
+  <div class="why-grid reveal">
+    <div class="why-item">
+      <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div><div class="why-item-title">Meisterbetrieb mit Expertise</div><p class="why-item-desc">Zimmerermeister, staatlich gepr&uuml;fter Bautechniker und Fachplaner vorbeugender Brandschutz (EIPOS) in einem &ndash; Ihr Ansprechpartner kennt die Details aus der Praxis.</p></div>
+    </div>
+    <div class="why-item">
+      <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <div><div class="why-item-title">Termintreue als Prinzip</div><p class="why-item-desc">Mit eigenem Fachpersonal und 40&ndash;60 dauerhaft eingesetzten Nachunternehmern skalieren wir flexibel auf Projektgr&ouml;&szlig;e und Terminanforderung.</p></div>
+    </div>
+    <div class="why-item">
+      <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      <div><div class="why-item-title">Starkes Netzwerk</div><p class="why-item-desc">&Uuml;ber 50 bew&auml;hrte Partner, die dauerhaft f&uuml;r TAP arbeiten. Qualit&auml;tskontrolle, klare Verantwortlichkeiten, ein Ansprechpartner f&uuml;r alle Gewerke.</p></div>
+    </div>
+    <div class="why-item">
+      <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <div><div class="why-item-title">GAEB-ready &amp; digital</div><p class="why-item-desc">Senden Sie uns das LV als GAEB-Datei &ndash; wir kalkulieren strukturiert und liefern Angebote, mit denen man arbeiten kann. Digital, sauber, nachvollziehbar.</p></div>
+    </div>
+    <div class="why-item">
+      <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      <div><div class="why-item-title">Fr&uuml;he Einbindung willkommen</div><p class="why-item-desc">Ob Brandschutzdetail, Schottungskonzept oder T&uuml;rkoordination &ndash; wir bringen uns gerne schon ab LPH 3 ein, damit Planung und Ausf&uuml;hrung nahtlos zusammenpassen.</p></div>
+    </div>
+    <div class="why-item">
+      <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <div><div class="why-item-title">Regional verwurzelt</div><p class="why-item-desc">Hauptsitz Hohenlinden (Lkr. Ebersberg), Betriebsst&auml;tte Neubiberg &ndash; wir sind in S&uuml;dbayern zuhause und kennen den Markt, die Beh&ouml;rden und die Anforderungen.</p></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="expertise" id="expertise">
+<div class="section-tag reveal"><div class="section-tag-line"></div><span class="section-tag-text">Technische Expertise</span></div>
+<h2 class="section-title reveal">Brandschutz im<br><span class="outline">Trockenbau &ndash;</span><br>unser Feld.</h2>
+<div class="expertise-grid reveal">
+  <div class="exp-card featured">
+    <div class="exp-card-label">Kernkompetenz</div>
+    <div class="exp-card-title">Brandschutzkonstruktionen im Trockenbau</div>
+    <p class="exp-card-desc">F30 bis F90 &ndash; W&auml;nde, Decken und Vorsatzschalen mit gepr&uuml;ftem Brandschutznachweis. Wir kennen die Systemhersteller, die Zulassungen und die Details.</p>
+    <ul class="exp-list">
+      <li>F90-Decken von oben und von unten</li>
+      <li>Brandschutzw&auml;nde in Systembauweise</li>
+      <li>Leitungsdurchf&uuml;hrungen und Schottungen</li>
+      <li>Dokumentation und M&auml;ngelfreiheit</li>
+      <li>Abstimmung mit Brandschutznachweiserstatter</li>
+    </ul>
+  </div>
+  <div class="exp-card">
+    <div class="exp-card-label">Spezialleistungen</div>
+    <div class="exp-card-title">Brandschottungen &amp; Leitungsdurchf&uuml;hrungen</div>
+    <p class="exp-card-desc">Normgerechte Schottung aller Leitungsdurchf&uuml;hrungen durch Brandschutzabschnitte &ndash; pr&uuml;ff&auml;hig, dokumentiert, abnahmefertig.</p>
+    <ul class="exp-list">
+      <li>Schottungen nach DIN 4102 / EN 13501</li>
+      <li>Alle Mediengattungen (Strom, Wasser, L&uuml;ftung)</li>
+      <li>Fotodokumentation jeder Schottung</li>
+      <li>Bestandsplan-&Uuml;bergabe</li>
+      <li>Systemhersteller-Zertifizierung</li>
+    </ul>
+  </div>
+  <div class="exp-card">
+    <div class="exp-card-label">Komplexe Geometrien</div>
+    <div class="exp-card-title">Formteile &amp; anspruchsvolle Decken</div>
+    <p class="exp-card-desc">Geschwungene Decken, Kassetten, Dreiecksformen, Einbauten in Empfangsbereichen &ndash; wir setzen die Ideen der Architekten pr&auml;zise um.</p>
+    <ul class="exp-list">
+      <li>Freigeformte GK-Decken</li>
+      <li>Einbauten f&uuml;r Beleuchtung und L&uuml;ftung</li>
+      <li>Enge Abstimmung mit Architekten und Fachplanern</li>
+    </ul>
+  </div>
+  <div class="exp-card">
+    <div class="exp-card-label">Serienleistung</div>
+    <div class="exp-card-title">T&uuml;ren in Gro&szlig;projekten</div>
+    <p class="exp-card-desc">Koordination, Lieferung und Montage von Serien bis zu mehreren Hundert T&uuml;ren &ndash; Brandschutztu&uuml;ren, Standard und Sonderma&szlig;e.</p>
+    <ul class="exp-list">
+      <li>T30 / T90 Brandschutztu&uuml;ren</li>
+      <li>Barrierefreie Ausf&uuml;hrungen</li>
+      <li>Terminkoordination mit Ausbaugewerken</li>
+      <li>Vollst&auml;ndige Dokumentation</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section class="netzwerk" id="netzwerk">
+<div class="section-tag reveal"><div class="section-tag-line"></div><span class="section-tag-text">Kapazit&auml;t &amp; Netzwerk</span></div>
+<h2 class="section-title reveal">Skalierbar.<br><span class="outline">Zuverl&auml;ssig.</span></h2>
+<div class="netz-grid reveal">
+  <div class="netz-visual">
+    <div class="netz-circle-outer"></div>
+    <div class="netz-circle-mid"></div>
+    <div class="netz-center"><div class="netz-center-num">50+</div><div class="netz-center-label">NU-Partner</div></div>
+    <div class="netz-dot" style="top:30px;left:50%"></div>
+    <div class="netz-dot" style="top:50%;right:30px"></div>
+    <div class="netz-dot" style="bottom:30px;left:50%"></div>
+    <div class="netz-dot" style="top:50%;left:30px"></div>
+    <div class="netz-dot" style="top:60px;right:80px;width:6px;height:6px;opacity:.5"></div>
+    <div class="netz-dot" style="bottom:60px;left:80px;width:6px;height:6px;opacity:.5"></div>
+  </div>
+  <div class="netz-content">
+    <h3>Eigenes Personal plus starkes Netzwerk</h3>
+    <p>TAP GmbH verf&uuml;gt &uuml;ber eigenes qualifiziertes Fachpersonal und greift auf einen stabilen Pool von 40 bis 60 dauerhaft kooperierenden Nachunternehmern zur&uuml;ck. So bleiben wir auch bei mehreren Parallelprojekten termintreu und qualit&auml;tssicher.</p>
+    <ul class="netz-list">
+      <li>40&ndash;60 dauerhaft t&auml;tige Nachunternehmer</li>
+      <li>Eigenes Stammpersonal im Ausbau</li>
+      <li>Schnelle Skalierung auf Projektanforderung</li>
+      <li>Klare Verantwortungsketten, ein Ansprechpartner</li>
+      <li>Qualit&auml;tskontrolle durch TAP-Bauleitung vor Ort</li>
+      <li>Einsatzgebiet: S&uuml;dbayern, bundesweit auf Anfrage</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section class="contact" id="kontakt">
+<div class="contact-grid reveal">
+  <div>
+    <div class="section-tag"><div class="section-tag-line"></div><span class="section-tag-text">Kontakt</span></div>
+    <h2 class="contact-title">Projekt<br><span class="highlight">anfragen.</span></h2>
+    <p class="contact-sub">Wir freuen uns &uuml;ber Anfragen zu laufenden und geplanten Projekten &ndash; egal ob Kalkulation, fr&uuml;he Planungseinbindung oder direkte Ausschreibung. Schicken Sie das LV als GAEB-Datei, wir melden uns.</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <svg class="contact-item-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.82 3.18 2 2 0 012.81 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6l.97-.97a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <div><div class="contact-item-label">Telefon</div><div class="contact-item-value"><a href="tel:+498920944009">+49 89 209 44009</a></div></div>
+      </div>
+      <div class="contact-item">
+        <svg class="contact-item-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <div><div class="contact-item-label">E-Mail Projektanfragen &amp; GAEB-LV</div><div class="contact-item-value">projekt@technischeausbaupartner.de</div></div>
+      </div>
+      <div class="contact-item">
+        <svg class="contact-item-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        <div><div class="contact-item-label">Website</div><div class="contact-item-value"><a href="https://www.technischeausbaupartner.de" target="_blank">www.technischeausbaupartner.de</a></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <div class="contact-locations">
+      <div class="location-card">
+        <div class="location-type">Hauptsitz</div>
+        <div class="location-name">Hohenlinden</div>
+        <div class="location-address">Neupullach 27b &middot; 85664 Hohenlinden<br>Landkreis Ebersberg</div>
+      </div>
+      <div class="location-card">
+        <div class="location-type">Betriebsst&auml;tte</div>
+        <div class="location-name">Neubiberg</div>
+        <div class="location-address">Prof.-Messerschmitt-Str. 1 &middot; 85579 Neubiberg<br>bei M&uuml;nchen</div>
+      </div>
+    </div>
+    <div style="padding:32px;background:var(--black);border:1px solid rgba(154,205,0,.18)">
+      <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:12px">Handelsregister</div>
+      <div style="font-size:14px;color:rgba(255,255,255,.85);line-height:1.9">
+        TAP GmbH<br>
+        HRB 238 077 &middot; Amtsgericht M&uuml;nchen<br>
+        Handwerkskarte: Zimmerer &middot; M&uuml;nchen u. Oberbayern<br>
+        Ausgestellt: 31.07.2012<br>
+        GF: Sebastian Michalski &middot; Frank Schl&uuml;chtermann
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+<div>
+  <div class="footer-logo"><span>TAP</span> GmbH</div>
+  <div class="footer-tagline">Technische Ausbau Partner &middot; M&uuml;nchen</div>
+</div>
+<div class="footer-right">
+  <div class="footer-reg">Innenausbau &middot; Trockenbau &middot; Zimmerei &middot; Brandschutz</div>
+  <div class="footer-reg" style="margin-top:4px;color:rgba(255,255,255,.45)">&copy; 2025 TAP GmbH &middot; Alle Rechte vorbehalten</div>
+</div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+document.querySelectorAll('.leistungen-grid,.ref-list,.why-grid,.expertise-grid').forEach(function(grid){
+  Array.from(grid.children).forEach(function(c,i){c.style.transitionDelay=i*.08+'s';});
+});
+</script>
+</body>
+</html>
